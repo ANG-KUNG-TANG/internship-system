@@ -1,0 +1,35 @@
+
+{% extends 'accounts/base.html' %}
+
+{% block title %}
+Register
+{% endblock %}
+
+{% block content %}
+
+<div class="card">
+
+    <h1>Create Account</h1>
+
+    <p>Register as a student to use the internship system.</p>
+
+    <form method="post">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button class="btn" type="submit">
+            Register
+        </button>
+    </form>
+
+    <p>
+        Already have an account?
+        <a href="{% url 'login' %}">
+            Login here
+        </a>
+    </p>
+
+</div>
+
+{% endblock %}

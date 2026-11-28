@@ -1,0 +1,120 @@
+
+{% extends 'accounts/base.html' %}
+
+{% block title %}
+Dashboard
+{% endblock %}
+
+{% block content %}
+
+<div class="card">
+    <h1>Dashboard</h1>
+
+    <p>
+        Welcome,
+        <strong>{{ user.username }}</strong>
+    </p>
+
+    <p>
+        Role:
+        <strong>{{ role }}</strong>
+    </p>
+</div>
+
+{% if role == 'Student' %}
+
+<div class="card">
+    <h2>Student Dashboard</h2>
+
+    <p>Manage your internship applications.</p>
+
+    <a href="{% url 'request_create' %}" class="btn">
+        Create Internship Request
+    </a>
+</div>
+
+<div class="card">
+    <h2>My Internship Requests</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Company</th>
+                <th>Position</th>
+                <th>Status</th>
+                <th>Details</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for item in student_requests %}
+
+            <tr>
+                <td>{{ item.company_name }}</td>
+                <td>{{ item.position }}</td>
+                <td>{{ item.status }}</td>
+
+                <td>
+                    <a href="{% url 'request_detail' item.id %}">
+                        View
+                    </a>
+                </td>
+            </tr>
+
+            {% empty %}
+
+            <tr>
+                <td colspan="4">
+                    No internship requests found.
+                </td>
+            </tr>
+
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% elif role == 'Lecturer' %}
+
+<div class="card">
+    <h2>Lecturer Dashboard</h2>
+
+    <p>
+        Review and evaluate student internship requests.
+    </p>
+
+    <a href="{% url 'lecturer_dashboard' %}" class="btn">
+        Open Review Queue
+    </a>
+
+    <h3>Pending requests: {{ pending_count }}</h3>
+</div>
+
+{% elif role == 'Admin' %}
+
+<div class="card">
+    <h2>Administrator Dashboard</h2>
+
+    <p>Manage the internship system.</p>
+
+    <a href="/admin/" class="btn">
+        Open Admin Panel
+    </a>
+
+    <h3>Total Users: {{ total_users }}</h3>
+</div>
+
+{% else %}
+
+<div class="card">
+    <h2>No Role Assigned</h2>
+
+    <p>
+        Please contact the system administrator
+        to assign a role to your account.
+    </p>
+</div>
+
+{% endif %}
+
+{% endblock %}

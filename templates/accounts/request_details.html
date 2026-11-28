@@ -1,0 +1,83 @@
+
+{% extends 'accounts/base.html' %}
+
+{% block title %}Internship Request Details{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Internship Request Details</h1>
+
+    <p>
+        <strong>Student:</strong>
+        {{ request_obj.student.username }}
+    </p>
+
+    <p>
+        <strong>Student ID:</strong>
+        {{ request_obj.student.student_id|default:"—" }}
+    </p>
+
+    <p>
+        <strong>Company:</strong>
+        {{ request_obj.company_name }}
+    </p>
+
+    <p>
+        <strong>Position:</strong>
+        {{ request_obj.position }}
+    </p>
+
+    <p>
+        <strong>Status:</strong>
+        {{ request_obj.status }}
+    </p>
+
+    <p>
+        <strong>Reviewer:</strong>
+        {{ request_obj.reviewed_by|default:"Not reviewed" }}
+    </p>
+
+    <p>
+        <strong>Reviewer note:</strong>
+        {{ request_obj.reviewer_note|default:"No notes" }}
+    </p>
+
+    <a href="{% url 'dashboard' %}" class="btn btn-secondary">
+        Back to Dashboard
+    </a>
+</div>
+
+{% if user.is_superuser or user.groups.all %}
+<div class="card">
+    <h2>Review Request</h2>
+
+    <form method="post" action="{% url 'review_request' request_obj.id %}">
+        {% csrf_token %}
+
+        <label for="reviewer_note">Reviewer Note</label>
+
+        <textarea
+            id="reviewer_note"
+            name="reviewer_note"
+            rows="4"
+        >{{ request_obj.reviewer_note }}</textarea>
+
+        <button
+            class="btn"
+            type="submit"
+            name="action"
+            value="Approved">
+            Approve
+        </button>
+
+        <button
+            class="btn btn-danger"
+            type="submit"
+            name="action"
+            value="Rejected">
+            Reject
+        </button>
+    </form>
+</div>
+{% endif %}
+{% endblock %}

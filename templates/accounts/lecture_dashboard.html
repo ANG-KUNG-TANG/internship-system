@@ -1,0 +1,48 @@
+
+{% extends 'accounts/base.html' %}
+
+{% block title %}Lecturer Dashboard{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Internship Review Queue</h1>
+    <p>Review student internship applications.</p>
+</div>
+
+<div class="card">
+    <table>
+        <thead>
+            <tr>
+                <th>Student</th>
+                <th>Student ID</th>
+                <th>Company</th>
+                <th>Position</th>
+                <th>Status</th>
+                <th>Review</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for item in requests_list %}
+            <tr>
+                <td>{{ item.student.username }}</td>
+                <td>{{ item.student.student_id|default:"—" }}</td>
+                <td>{{ item.company_name }}</td>
+                <td>{{ item.position }}</td>
+                <td>{{ item.status }}</td>
+                <td>
+                    <a href="{% url 'request_detail' item.id %}">
+                        View Details
+                    </a>
+                </td>
+            </tr>
+
+            {% empty %}
+            <tr>
+                <td colspan="6">No internship requests available.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,42 @@
+
+{% extends 'accounts/base.html' %}
+
+{% block title %}My Profile{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>My Profile</h1>
+
+    <div class="grid">
+        <div>
+            <small>Username</small>
+            <h3>{{ profile_user.username }}</h3>
+        </div>
+
+        <div>
+            <small>Full Name</small>
+            <h3>{{ profile_user.get_full_name|default:"—" }}</h3>
+        </div>
+
+        <div>
+            <small>Email</small>
+            <h3>{{ profile_user.email|default:"—" }}</h3>
+        </div>
+
+        <div>
+            <small>Student ID</small>
+            <h3>{{ profile_user.student_id|default:"—" }}</h3>
+        </div>
+
+        <div>
+            <small>Faculty</small>
+            <h3>{{ profile_user.faculty|default:"—" }}</h3>
+        </div>
+
+        <div>
+            <small>Role</small>
+            <h3>{{ role }}</h3>
+        </div>
+    </div>
+</div>
+{% endblock %}
