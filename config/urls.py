@@ -20,4 +20,6 @@ from django.urls import include, path
 urlpatterns = [
     path('admin/', admin.site.urls), 
     path('', include('accounts.urls')),
+    path('api/', include('internships.urls')),
+    path('api-auth/', include('rest_framework.urls')),  # Add this line for DRF's login/logout views
 ]
